@@ -88,6 +88,11 @@ export const siteConfig = {
   navigation: {
     links: [
       {
+        key: 'agentic',
+        href: '/agentic-studio',
+        icon: 'Bot',
+      },
+      {
         key: 'software',
         href: '/mjukvarukonsulting',
         icon: 'Code2',

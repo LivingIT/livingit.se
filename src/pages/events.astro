@@ -16,7 +16,7 @@ import EventCard from '../components/EventCard.astro';
 const lang = (Astro.currentLocale ?? 'sv') as SupportedLanguage;
 const t = getTranslations(lang);
 
-const service = getServicesContent(lang)[2];
+const service = getServicesContent(lang).find((s) => s.href === '/events')!;
 const eventsContent = getEventsContent(lang);
 const bodyHtml = await marked(service.body);
 

@@ -8,7 +8,7 @@ import * as LucideIcons from 'lucide-astro';
 import { marked } from 'marked';
 
 const lang = (Astro.currentLocale ?? 'sv') as SupportedLanguage;
-const service = getServicesContent(lang)[0];
+const service = getServicesContent(lang).find((s) => s.href === '/mjukvarukonsulting')!;
 const consultingSWContent = getConsultingSWContent(lang);
 const bodyHtml = await marked(service.body);
 ---

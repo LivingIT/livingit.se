@@ -118,6 +118,7 @@ export const en: Translations = {
     keywords: 'consulting, management, IT, Malmö, Gothenburg, Sweden',
   },
   siteNav: {
+    agentic: 'Agentic Studio',
     software: 'Software Consulting',
     leadership: 'Leadership Consulting',
     events: 'Events',

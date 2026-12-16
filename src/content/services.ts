@@ -2,6 +2,15 @@ import type { SupportedLanguage } from '../types/api';
 
 const sv = [
   {
+    icon: 'Bot',
+    href: '/agentic-studio',
+    title: 'Agentic Studio',
+    description:
+      'Egna, skräddarsydda system utan en egen utvecklingsavdelning. Ni beskriver behoven på vanliga möten, \
+och våra AI-agenter bygger lösningen under mänsklig kontroll, på dagar i stället för månader.',
+    body: '',
+  },
+  {
     icon: 'Code2',
     href: '/mjukvarukonsulting',
     title: 'Mjukvaru­konsulting',
@@ -76,6 +85,15 @@ inom branschen och bortom den.`,
 ];
 
 const en: typeof sv = [
+  {
+    icon: 'Bot',
+    href: '/agentic-studio',
+    title: 'Agentic Studio',
+    description:
+      'Your own tailor-made systems, without an in-house development team. You describe your needs in ordinary meetings, \
+and our AI agents build the solution under human control, in days instead of months.',
+    body: '',
+  },
   {
     icon: 'Code2',
     href: '/mjukvarukonsulting',

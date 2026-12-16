@@ -116,6 +116,7 @@ export const sv = {
     keywords: 'konsult, management, IT, Malmö, Göteborg',
   },
   siteNav: {
+    agentic: 'Agentic Studio',
     software: 'Mjukvarukonsulting',
     leadership: 'Ledarskapskonsulting',
     events: 'Event',

@@ -10,6 +10,7 @@ const iconMap = LucideIcons as Record<string, any>;
 const lang = (Astro.currentLocale ?? 'sv') as SupportedLanguage;
 const t = getTranslations(lang);
 const navLabels: Record<string, string> = {
+  agentic: t.siteNav.agentic,
   software: t.siteNav.software,
   leadership: t.siteNav.leadership,
   events: t.siteNav.events,
@@ -74,7 +75,7 @@ const currentPath = Astro.url.pathname === '/'
         </div>
         <a
           href={getRelativeLocaleUrl(lang, siteConfig.navigation.cta.href)}
-          class="bg-[var(--color-orange)] rounded-lg px-6 py-2 font-semibold text-white"
+          class="bg-[var(--color-orange)] whitespace-nowrap rounded-lg px-6 py-2 font-semibold text-white"
         >
           {t.siteNav.cta}
         </a>

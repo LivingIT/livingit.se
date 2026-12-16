@@ -1,0 +1,207 @@
+---
+import Layout from './Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { siteConfig } from '../config.ts';
+import { getAgenticStudioContent } from '../content/agentic-studio';
+import type { SupportedLanguage } from '../types/api';
+import * as LucideIcons from 'lucide-astro';
+const iconMap = LucideIcons as Record<string, any>;
+
+const lang = (Astro.currentLocale ?? 'sv') as SupportedLanguage;
+const c = getAgenticStudioContent(lang);
+const contactHref = getRelativeLocaleUrl(lang, siteConfig.navigation.cta.href);
+
+const card = 'bg-[var(--color-bg-card)] border-mono-lighter rounded-xl border p-8';
+const sectionHeading = 'text-mono-black mb-6 text-3xl font-bold sm:text-4xl';
+const lead = 'text-lg text-gray-700 leading-relaxed';
+const button =
+  'inline-flex items-center gap-2 rounded-lg bg-[var(--color-orange)] px-6 py-3 font-semibold text-white transition hover:opacity-90';
+---
+
+<Layout title={`${c.title} - ${siteConfig.site.title}`} description={c.metaDescription}>
+  <main class="min-h-screen">
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <!-- Hero -->
+      <section class="mt-12 mb-20 mx-auto max-w-3xl text-center">
+        <h1 class="text-5xl font-bold mb-6">{c.title}</h1>
+        <p class="text-2xl font-semibold text-mono-darker mb-6">{c.hero.tagline}</p>
+        <p class={`${lead} mb-8`}>{c.hero.text}</p>
+        <a href={contactHref} class={button}>
+          {c.hero.cta}
+          <LucideIcons.ArrowRight class="h-5 w-5" />
+        </a>
+      </section>
+
+      <!-- Problems -->
+      <section class="mb-20">
+        <div class="mx-auto max-w-3xl text-center mb-10">
+          <h2 class={sectionHeading}>{c.problems.heading}</h2>
+          <p class={lead}>{c.problems.intro}</p>
+        </div>
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {
+            c.problems.items.map((item, index) => {
+              const Icon = iconMap[item.icon];
+              return (
+                <div class={`${card} scroll-fade-up stagger-${index + 1}`}>
+                  <div class="flex items-center gap-4 mb-3">
+                    <div class="feature-icon bg-[var(--color-orange)] flex h-14 w-14 items-center justify-center rounded-lg text-white flex-shrink-0">
+                      <Icon class="h-7 w-7" />
+                    </div>
+                    <h3 class="text-mono-black text-xl font-semibold card-title">{item.title}</h3>
+                  </div>
+                  <p class="text-mono-dark leading-relaxed">{item.text}</p>
+                </div>
+              );
+            })
+          }
+        </div>
+        <p class="mx-auto mt-10 max-w-3xl text-center text-xl font-semibold text-mono-darker leading-relaxed">
+          {c.problems.outro}
+        </p>
+      </section>
+
+      <!-- How it works -->
+      <section class="mb-20 -mx-4 rounded-none bg-[var(--color-bg-main-section)] px-4 py-16 sm:mx-0 sm:rounded-2xl sm:px-10">
+        <div class="mx-auto max-w-3xl text-center mb-10">
+          <h2 class={sectionHeading}>{c.how.heading}</h2>
+          <p class={lead}>{c.how.intro}</p>
+        </div>
+        <ol class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {
+            c.how.steps.map((step, index) => (
+              <li class={`${card} scroll-fade-up stagger-${index + 1}`}>
+                <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-orange)] text-xl font-bold text-white">
+                  {index + 1}
+                </div>
+                <h3 class="text-mono-black text-xl font-semibold mb-2">{step.title}</h3>
+                <p class="text-mono-dark leading-relaxed">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class={`${lead} mx-auto mt-10 max-w-3xl text-center`}>{c.how.outro}</p>
+      </section>
+
+      <!-- Trust -->
+      <section class="mb-20">
+        <h2 class={`${sectionHeading} text-center mb-10`}>{c.trust.heading}</h2>
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+          {
+            c.trust.items.map((item, index) => {
+              const Icon = iconMap[item.icon];
+              return (
+                <div class={`${card} scroll-fade-up stagger-${index + 1} hover:shadow-lg transition-shadow`}>
+                  <div class="flex items-center gap-4 mb-3">
+                    <div class="feature-icon bg-[var(--color-orange)] flex h-14 w-14 items-center justify-center rounded-lg text-white flex-shrink-0">
+                      <Icon class="h-7 w-7" />
+                    </div>
+                    <h3 class="text-mono-black text-xl font-semibold card-title">{item.title}</h3>
+                  </div>
+                  <p class="text-mono-dark leading-relaxed">{item.text}</p>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <!-- Impact -->
+      <section class="mb-20">
+        <div class="mx-auto max-w-3xl text-center mb-10">
+          <h2 class={sectionHeading}>{c.impact.heading}</h2>
+          <p class={lead}>{c.impact.text}</p>
+        </div>
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            c.impact.stats.map((stat, index) => (
+              <div class={`${card} text-center scroll-fade-up stagger-${index + 1}`}>
+                <div class="mb-3 text-4xl font-bold text-[var(--color-orange)]">{stat.value}</div>
+                <p class="text-mono-dark leading-relaxed">{stat.label}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Case study -->
+      <section class="mb-20 -mx-4 rounded-none bg-[var(--color-bg-main-section)] px-4 py-16 sm:mx-0 sm:rounded-2xl sm:px-10">
+        <div class="mx-auto max-w-3xl text-center mb-10">
+          <h2 class={sectionHeading}>{c.caseStudy.heading}</h2>
+          <p class={lead}>{c.caseStudy.text}</p>
+        </div>
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            c.caseStudy.stats.map((stat, index) => (
+              <div class={`${card} text-center scroll-fade-up stagger-${index + 1}`}>
+                <div class="mb-3 text-3xl font-bold text-[var(--color-orange)]">{stat.value}</div>
+                <p class="text-mono-dark leading-relaxed">{stat.label}</p>
+              </div>
+            ))
+          }
+        </div>
+        <blockquote class="mx-auto mt-10 max-w-3xl border-l-4 border-[var(--color-orange)] pl-6 text-lg italic text-mono-darker leading-relaxed">
+          {c.caseStudy.anecdote}
+          <span class="mt-2 block text-sm not-italic text-mono-gray">{c.caseStudy.note}</span>
+        </blockquote>
+      </section>
+
+      <!-- Possibilities -->
+      <section class="mb-20 mx-auto max-w-5xl">
+        <h2 class={`${sectionHeading} text-center mb-8`}>{c.possibilities.heading}</h2>
+        <div class="md:columns-2 gap-8 text-lg text-gray-700 leading-relaxed">
+          {c.possibilities.paragraphs.map((p) => <p class="mb-4">{p}</p>)}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="mb-20 mx-auto max-w-3xl">
+        <h2 class={`${sectionHeading} text-center mb-8`}>{c.faq.heading}</h2>
+        <div class="space-y-4">
+          {
+            c.faq.items.map((item) => (
+              <details class={`${card} group !p-6`}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-mono-black">
+                  {item.q}
+                  <LucideIcons.ChevronDown class="h-5 w-5 flex-shrink-0 text-[var(--color-orange)] transition-transform group-open:rotate-180" />
+                </summary>
+                <p class="mt-3 text-mono-dark leading-relaxed">{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Getting started -->
+      <section class="mb-20">
+        <div class="mx-auto max-w-3xl text-center mb-10">
+          <h2 class={sectionHeading}>{c.start.heading}</h2>
+          <p class={lead}>{c.start.intro}</p>
+        </div>
+        <ol class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {
+            c.start.steps.map((step, index) => (
+              <li class={`${card} scroll-fade-up stagger-${index + 1}`}>
+                <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-orange)] text-xl font-bold text-white">
+                  {index + 1}
+                </div>
+                <h3 class="text-mono-black text-xl font-semibold mb-2">{step.title}</h3>
+                <p class="text-mono-dark leading-relaxed">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="rounded-2xl bg-[var(--color-bg-footer)] px-6 py-16 text-center text-white">
+        <h2 class="mb-4 text-3xl font-bold sm:text-4xl">{c.closing.heading}</h2>
+        <p class="mx-auto mb-8 max-w-2xl text-lg text-gray-300">{c.closing.text}</p>
+        <a href={contactHref} class={button}>
+          {c.closing.cta}
+          <LucideIcons.ArrowRight class="h-5 w-5" />
+        </a>
+      </section>
+    </div>
+  </main>
+</Layout>
