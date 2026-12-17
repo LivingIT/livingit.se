@@ -57,12 +57,12 @@ const sv = {
   },
   impact: {
     heading: 'Tre system blev ett, på fem veckor',
-    text: 'Ett servicebolag i fyra regioner ersatte två affärssystem och ett ekonomisystem med ett eget system för hela flödet, från beställning till faktura. Utvecklingen går 5–20 gånger snabbare än traditionell mjukvaruutveckling.',
+    text: 'Ett servicebolag i fyra regioner ersatte två affärssystem och ett ekonomisystem med ett eget system för hela flödet, från beställning till faktura.',
     stats: [
       { value: '5 veckor', label: 'från start till system i drift' },
       { value: '30+', label: 'moduler, från planering till faktura' },
       { value: '4,5 timmar', label: 'i median från önskemål till färdig förändring' },
-      { value: '250 000', label: 'rader kod på fem veckor, varje förändring granskad och testad' },
+      { value: '5–20x', label: 'snabbare än traditionell mjukvaruutveckling' },
     ] as Stat[],
     note: 'Kunden är anonymiserad.',
   },
@@ -123,12 +123,12 @@ const en: typeof sv = {
   },
   impact: {
     heading: 'Three systems became one, in five weeks',
-    text: 'A service company in four regions replaced two business systems and a finance system with its own system for the entire flow, from order to invoice. Development is 5–20 times faster than traditional software development.',
+    text: 'A service company in four regions replaced two business systems and a finance system with its own system for the entire flow, from order to invoice.',
     stats: [
       { value: '5 weeks', label: 'from start to system in production' },
       { value: '30+', label: 'modules, from planning to invoicing' },
       { value: '4.5 hours', label: 'median from request to finished change' },
-      { value: '250,000', label: 'lines of code in five weeks, every change reviewed and tested' },
+      { value: '5–20x', label: 'faster than traditional software development' },
     ],
     note: 'The client is anonymized.',
   },
