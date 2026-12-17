@@ -78,7 +78,7 @@ const sv = {
   contactGeneral: {
     icon: 'MessageCircle',
     text: `
-Har ni behov av en IT- eller ledarskapskonsult? Intresserad av att veta mer om våra events? 🤔
+Har ni behov av en IT- eller ledarskapskonsult eller nyfiken på Agentic Studio? Intresserad av att veta mer om våra events? 🤔
 
 Skicka ett mail till ***hello@livingit.se*** eller ta kontakt med någon av våra affärsutvecklare nedan!`,
   },
@@ -107,7 +107,7 @@ const en: typeof sv = {
   contactGeneral: {
     icon: 'MessageCircle',
     text: `
-Do you need an IT or leadership consultant? Curious to learn more about our events? 🤔
+Do you need an IT or leadership consultant, or are you curious about Agentic Studio? Want to learn more about our events? 🤔
 
 Send an email to ***hello@livingit.se*** or get in touch with one of our business developers below!`,
   },
