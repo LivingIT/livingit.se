@@ -30,8 +30,8 @@ const sv = {
     intro: 'Utan egna utvecklare får verksamheten anpassa sig efter systemen, i stället för tvärtom. Känner ni igen något av det här?',
     items: [
       { icon: 'Puzzle', title: 'Affärssystem som skaver', text: 'Att anpassa dem kostar för mycket, så arbetssättet får ge vika.' },
-      { icon: 'FileSpreadsheet', title: 'Excel och manuella moment', text: 'Information skrivs av för hand mellan system och mejl.' },
-      { icon: 'Hourglass', title: 'Förbättringar som aldrig blir av', text: 'Behovet är för litet för ett IT-projekt, även när nyttan är tydlig.' },
+      { icon: 'FileSpreadsheet', title: 'Excel och manuella moment', text: 'Information skrivs av för hand för att ”synkas” mellan olika system och mejl.' },
+      { icon: 'Hourglass', title: 'Förbättringar som aldrig blir av', text: 'Behovet är för litet i förhållande till vad ett IT-projekt kräver, även när nyttan är tydlig.' },
       { icon: 'Link2', title: 'Beroende av leverantörer', text: 'Varje ändring kräver en offert och en plats i någon annans kö.' },
     ] as IconItem[],
     outro: 'När kod nästan blir gratis är det kunskapen om verksamheten som avgör vad som är värt att bygga. Och den har ni redan.',
@@ -96,8 +96,8 @@ const en: typeof sv = {
     intro: 'Without developers of your own, the business has to adapt to its systems instead of the other way around. Sound familiar?',
     items: [
       { icon: 'Puzzle', title: 'Business systems that chafe', text: 'Customizing them costs too much, so your way of working has to give.' },
-      { icon: 'FileSpreadsheet', title: 'Excel and manual steps', text: 'Information is copied by hand between systems and emails.' },
-      { icon: 'Hourglass', title: 'Improvements that never happen', text: 'The need is too small for an IT project, even when the benefit is clear.' },
+      { icon: 'FileSpreadsheet', title: 'Excel and manual steps', text: 'Information is copied by hand to keep different systems and emails “in sync”.' },
+      { icon: 'Hourglass', title: 'Improvements that never happen', text: 'The need is too small relative to what an IT project demands, even when the benefit is clear.' },
       { icon: 'Link2', title: 'Dependence on vendors', text: 'Every change requires a quote and a spot in someone else’s queue.' },
     ],
     outro: 'When code becomes almost free, knowledge of the business decides what is worth building. And you already have that.',
